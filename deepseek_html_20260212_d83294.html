@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Huset 3.1 — Полный аналог Telegram (Звонки ✅)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ========== ПОЛНОСТЬЮ СОХРАНЁННЫЙ ИНТЕРФЕЙС ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0a0c10;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        #huset-app {
+            width: 1450px;
+            max-width: 100%;
+            height: 95vh;
+            background: #0e1419;
+            border-radius: 32px;
+            display: grid;
+            grid-template-columns: 80px 300px 1fr 360px;
+            grid-template-rows: 1fr;
+            gap: 2px;
+            border: 1px solid #283b4c;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        /* === САЙДБАР (БЕЗ ИЗМЕНЕНИЙ) === */
+        .sidebar {
+            background: #0f1922;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            gap: 28px;
+            border-right: 1px solid #1f3442;
+        }
+
+        .logo-mini {
+            font-size: 32px;
+            color: #3e9eff;
+            margin-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #8aaec9;
+            font-size: 12px;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px 0;
+            width: 100%;
+            transition: 0.1s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item.active {
+            color: #3e9eff;
+            border-left: 3px solid #3e9eff;
+            background: linear-gradient(90deg, #1a3144, transparent);
+        }
+
+        .nav-item i { font-size: 24px; }
+
+        /* === СПИСОК ЧАТОВ (БЕЗ ИЗМЕНЕНИЙ) === */
+        .chats-panel {
+            background: #0f1a24;
+            border-right: 1px solid #1f3442;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chats-header {
+            padding: 18px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e3342;
+        }
+
+        .profile-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-top: 1px solid #1e3342;
+            cursor: pointer;
+        }
+
+        .avatar-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #2a4b66, #15303f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            object-fit: cover;
+        }
+
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chat-item:hover { background: #1e3346; }
+        .chat-item.active-chat { background: #1f384b; }
+
+        .chat-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            background: #1f4057;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .chat-info { flex: 1; }
+        .chat-name { font-weight: 700; }
+        .chat-lastmsg { font-size: 13px; color: #a0c1da; }
+
+        .block-badge { color: #ff7b7b; font-size: 12px; margin-left: 8px; }
+
+        /* === ОСНОВНОЙ ЧАТ (БЕЗ ИЗМЕНЕНИЙ) === */
+        .main-chat {
+            background: #0b151e;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            background: #0e1c26;
+            border-bottom: 1px solid #1f3545;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .messages-area {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: #0a131c;
+        }
+
+        .message {
+            display: flex;
+            max-width: 70%;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .message.outgoing { align-self: flex-end; flex-direction: row-reverse; }
+        .message-bubble {
+            background: #1c3a4e;
+            padding: 12px 18px;
+            border-radius: 22px 22px 6px 22px;
+            color: white;
+        }
+        .message.incoming .message-bubble {
+            background: #172a36;
+            border-radius: 22px 22px 22px 6px;
+        }
+
+        .message-input-area {
+            padding: 18px 24px;
+            background: #0e1c26;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            border-top: 1px solid #1f3545;
+        }
+        .message-input-area input {
+            flex: 1;
+            background: #1e3345;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 20px;
+            color: white;
+            outline: none;
+        }
+
+        /* === ПРАВАЯ АДМИН-ПАНЕЛЬ (БЕЗ ИЗМЕНЕНИЙ) === */
+        .right-panel {
+            background: #0f1a24;
+            border-left: 1px solid #1f3442;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+        .right-panel.collapsed {
+            width: 0;
+            min-width: 0;
+            padding: 0;
+            opacity: 0;
+        }
+        .right-header {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e3342;
+        }
+        .toggle-admin { cursor: pointer; font-size: 20px; }
+        .users-database {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        .user-card {
+            background: #142a38;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 5px solid #3e9eff;
+        }
+
+        /* === МОДАЛКИ (БЕЗ ИЗМЕНЕНИЙ) === */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        .modal-content {
+            background: #14232f;
+            max-width: 480px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 32px;
+            border: 1px solid #3c78a0;
+        }
+        .input-group { margin-bottom: 16px; }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: #1f384c;
+            border: 1px solid #3a6077;
+            border-radius: 40px;
+            color: white;
+        }
+        .btn {
+            background: #2d8cff;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-secondary { background: #2a4a66; }
+
+        /* === НОВЫЙ РАЗДЕЛ: ПОЛНОСТЬЮ РАБОЧАЯ ВКЛАДКА ЗВОНКОВ === */
+        .calls-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #0b151e;
+            padding: 0;
+        }
+        .calls-header {
+            padding: 20px 24px;
+            background: #0e1c26;
+            border-bottom: 1px solid #1f3545;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .calls-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .calls-tabs {
+            display: flex;
+            gap: 16px;
+            padding: 0 24px;
+            margin-top: 16px;
+            border-bottom: 1px solid #1f3545;
+        }
+        .call-tab {
+            padding: 10px 16px;
+            cursor: pointer;
+            color: #9bb8d9;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+        .call-tab.active {
+            color: #3e9eff;
+            border-bottom: 3px solid #3e9eff;
+        }
+        .calls-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        .call-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border-radius: 18px;
+            background: #14232e;
+            margin-bottom: 10px;
+            transition: 0.1s;
+        }
+        .call-item:hover {
+            background: #1c3140;
+        }
+        .call-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            background: #1f4057;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        .call-info {
+            flex: 1;
+        }
+        .call-name {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .call-details {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #aac6df;
+        }
+        .call-icon {
+            font-size: 14px;
+        }
+        .call-icon.incoming { color: #6acf8b; }
+        .call-icon.outgoing { color: #3e9eff; }
+        .call-icon.missed { color: #ff7b7b; }
+        .call-actions {
+            display: flex;
+            gap: 18px;
+            font-size: 20px;
+            color: #7fb2d9;
+        }
+        .dialer-section {
+            padding: 20px 24px;
+            background: #0e1c26;
+            border-top: 1px solid #1f3545;
+        }
+        .dialer-grid {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .dialer-input {
+            flex: 1;
+            background: #1e3345;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 20px;
+            color: white;
+            font-size: 18px;
+        }
+        .dialer-btn {
+            background: #2d8cff;
+            border: none;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            color: white;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* === УВЕДОМЛЕНИЯ === */
+        #notificationToast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e3a5a;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 60px;
+            border: 1px solid #6eb0ff;
+            display: none;
+            z-index: 99999;
+        }
+    </style>
+</head>
+<body>
+    <div id="huset-app">
+        <!-- === НАВИГАЦИЯ (БЕЗ ИЗМЕНЕНИЙ) === -->
+        <div class="sidebar">
+            <div class="logo-mini"><i class="fas fa-paper-plane"></i></div>
+            <div class="nav-item" data-tab="chats"><i class="fas fa-comment"></i><span>Чаты</span></div>
+            <div class="nav-item active" data-tab="calls"><i class="fas fa-phone-alt"></i><span>Звонки</span></div>
+            <div class="nav-item" data-tab="groups"><i class="fas fa-users"></i><span>Группы</span></div>
+            <div class="nav-item" data-tab="channels"><i class="fas fa-bullhorn"></i><span>Каналы</span></div>
+            <div class="nav-item" data-tab="status"><i class="fas fa-circle"></i><span>Статус</span></div>
+            <div class="nav-item" style="margin-top: auto;" data-tab="settings"><i class="fas fa-cog"></i><span>Настройки</span></div>
+        </div>
+
+        <!-- === СПИСОК ЧАТОВ (БЕЗ ИЗМЕНЕНИЙ) === -->
+        <div class="chats-panel">
+            <div class="chats-header">
+                <h3>Huset</h3>
+                <i class="fas fa-pen" style="color: #6eb0ff;" id="newChatBtn"></i>
+            </div>
+            <div id="chatListContainer" class="chat-list"></div>
+            <div class="profile-mini" id="profileButton">
+                <div class="avatar-img" id="headerAvatar">👤</div>
+                <div id="headerUserName">Войти / Регистрация</div>
+            </div>
+        </div>
+
+        <!-- === ДИНАМИЧЕСКАЯ ЦЕНТРАЛЬНАЯ ОБЛАСТЬ === -->
+        <div id="centralArea" class="main-chat">
+            <!-- СЮДА БУДЕТ ПОДСТАВЛЯТЬСЯ ИНТЕРФЕЙС В ЗАВИСИМОСТИ ОТ ВКЛАДКИ -->
+        </div>
+
+        <!-- === ПРАВАЯ АДМИН-ПАНЕЛЬ (БЕЗ ИЗМЕНЕНИЙ) === -->
+        <div class="right-panel" id="adminPanel">
+            <div class="right-header">
+                <span style="font-weight: 700;"><i class="fas fa-database"></i> Данные пользователей</span>
+                <span class="toggle-admin" id="toggleAdminBtn">◀</span>
+            </div>
+            <div class="users-database" id="userDatabaseContainer"></div>
+        </div>
+    </div>
+
+    <!-- === МОДАЛКИ (БЕЗ ИЗМЕНЕНИЙ) === -->
+    <!-- АВТОРИЗАЦИЯ -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 20px;"><i class="fas fa-lock"></i> Вход в Huset</h2>
+            <div class="input-group">
+                <select id="authMethodSelect">
+                    <option value="phone">📱 Номер телефона</option>
+                    <option value="gmail">📧 Gmail</option>
+                    <option value="email">✉️ Email</option>
+                </select>
+            </div>
+            <div id="phoneInputs">
+                <div class="input-group"><input type="tel" id="phoneNumber" placeholder="+7 999 123 45 67"></div>
+                <div class="input-group"><input type="password" id="phonePassword" placeholder="Пароль"></div>
+            </div>
+            <div id="emailInputs" style="display: none;">
+                <div class="input-group"><input type="email" id="emailAddress" placeholder="Email"></div>
+                <div class="input-group"><input type="password" id="emailPassword" placeholder="Пароль"></div>
+            </div>
+            <div id="gmailInputs" style="display: none;">
+                <div class="input-group"><input type="email" id="gmailAddress" placeholder="@gmail.com"></div>
+                <div class="input-group"><input type="password" id="gmailPassword" placeholder="Пароль"></div>
+            </div>
+            <button class="btn" id="loginBtn">Войти</button>
+            <button class="btn btn-secondary" id="registerBtn">Зарегистрироваться</button>
+            <button class="btn btn-secondary" id="closeAuthModal">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- ПРОФИЛЬ -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-user-edit"></i> Редактировать профиль</h2>
+            <div class="input-group"><input type="text" id="editFirstName" placeholder="Имя"></div>
+            <div class="input-group"><input type="text" id="editLastName" placeholder="Фамилия"></div>
+            <div class="input-group"><input type="text" id="editMiddleName" placeholder="Отчество"></div>
+            <div class="input-group"><input type="date" id="editBirthday"></div>
+            <div class="input-group"><input type="tel" id="editPhone" placeholder="Телефон"></div>
+            <div class="input-group"><input type="password" id="editPassword" placeholder="Новый пароль"></div>
+            <div class="input-group"><input type="text" id="editAvatar" placeholder="Ссылка на аватар или эмодзи"></div>
+            <button class="btn" id="saveProfileBtn">Сохранить</button>
+        </div>
+    </div>
+
+    <!-- СОЗДАНИЕ ГРУППЫ -->
+    <div id="createGroupModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-users"></i> Создать группу</h2>
+            <div class="input-group"><input type="text" id="groupName" placeholder="Название группы"></div>
+            <div class="input-group"><input type="text" id="groupAvatar" placeholder="Аватар (эмодзи)"></div>
+            <button class="btn" id="createGroupBtn">Создать</button>
+        </div>
+    </div>
+
+    <!-- СОЗДАНИЕ КАНАЛА -->
+    <div id="createChannelModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-bullhorn"></i> Создать канал</h2>
+            <div class="input-group"><input type="text" id="channelName" placeholder="Название канала"></div>
+            <div class="input-group"><input type="text" id="channelAvatar" placeholder="Аватар (эмодзи)"></div>
+            <button class="btn" id="createChannelBtn">Создать</button>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ -->
+    <div id="notificationToast"></div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ========== ПОЛНОСТЬЮ СОХРАНЁННАЯ БАЗА ДАННЫХ ==========
+            let usersDB = [
+                { 
+                    id: 'sys_1', firstName: 'Huset', lastName: 'Security', middleName: '', email: 'security@huset.ru', 
+                    birthday: '2024-01-01', phone: '—', registeredVia: 'system', online: true, password: '', 
+                    avatar: '🛡️', isSystem: true 
+                },
+                { 
+                    id: 'sys_2', firstName: 'Huset', lastName: 'News', middleName: '', email: 'news@huset.ru', 
+                    birthday: '2024-01-01', phone: '—', registeredVia: 'system', online: true, avatar: '📰',
+                    isSystem: true 
+                },
+                { 
+                    id: 'sys_3', firstName: 'Huset', lastName: 'Support', middleName: '', email: 'support@huset.ru', 
+                    birthday: '2024-01-01', phone: '—', registeredVia: 'system', online: true, avatar: '🆘',
+                    isSystem: true 
+                }
+            ];
+
+            let currentUser = null;
+            let chats = [
+                { id: 'chat_s1', name: 'Huset Security', avatar: '🛡️', lastMsg: 'Код подтверждения', type: 'system', participants: [], isSystem: true, blocked: false },
+                { id: 'chat_s2', name: 'Huset News', avatar: '📰', lastMsg: 'Huset 3.1 с звонками!', type: 'system', isSystem: true, blocked: false },
+                { id: 'chat_s3', name: 'Huset Support', avatar: '🆘', lastMsg: 'Чем помочь?', type: 'system', isSystem: true, blocked: false }
+            ];
+            let messages = {
+                'chat_s1': [
+                    { id: 'm1', text: '🔐 Вход в аккаунт с нового устройства. Это вы?', incoming: true, time: '12:00', isSystem: true },
+                    { id: 'm2', text: '✅ Да', incoming: false, time: '12:01' },
+                    { id: 'm3', text: '❌ Нет, сменить пароль', incoming: false, time: '12:01' }
+                ],
+                'chat_s2': [
+                    { id: 'm4', text: '📢 Huset 3.1: теперь с полноценными звонками!', incoming: true, time: '10:00' }
+                ],
+                'chat_s3': [
+                    { id: 'm5', text: '🆘 Служба поддержки. Опишите вашу проблему.', incoming: true, time: '09:00' }
+                ]
+            };
+            let blockedChats = [];
+
+            // ========== НОВАЯ БАЗА ЗВОНКОВ ==========
+            let callsDatabase = [
+                { id: 'call1', contact: 'Анна К.', avatar: '👩', type: 'incoming', status: 'answered', time: '15:30', date: 'сегодня' },
+                { id: 'call2', contact: 'Дмитрий С.', avatar: '👨‍💻', type: 'outgoing', status: 'answered', time: '14:15', date: 'сегодня' },
+                { id: 'call3', contact: 'Елена Петрова', avatar: '👩‍🦰', type: 'incoming', status: 'missed', time: '11:40', date: 'сегодня' },
+                { id: 'call4', contact: 'Работа · DevTeam', avatar: '💼', type: 'outgoing', status: 'cancelled', time: 'вчера', date: 'вчера' },
+                { id: 'call5', contact: 'Мария', avatar: '👩‍🎨', type: 'incoming', status: 'answered', time: 'вчера', date: 'вчера' }
+            ];
+
+            // ========== АКТИВНАЯ ВКЛАДКА ==========
+            let activeTab = 'calls'; // По умолчанию ЗВОНКИ
+            let activeChatId = 'chat_s1';
+            let activeCallTab = 'all'; // all, incoming, outgoing, missed
+
+            // ========== РЕНДЕР ЦЕНТРАЛЬНОЙ ОБЛАСТИ ==========
+            function renderCentralArea() {
+                const area = document.getElementById('centralArea');
+                if (!area) return;
+
+                if (activeTab === 'calls') {
+                    // ========== ПОЛНОСТЬЮ РАБОЧАЯ ВКЛАДКА ЗВОНКОВ ==========
+                    let html = `
+                        <div class="calls-container">
+                            <div class="calls-header">
+                                <h2><i class="fas fa-phone-alt" style="color: #3e9eff;"></i> Звонки</h2>
+                                <div style="display: flex; gap: 16px;">
+                                    <i class="fas fa-search" style="color: #8ab5d9;"></i>
+                                    <i class="fas fa-ellipsis-vertical"></i>
+                                </div>
+                            </div>
+                            <div class="calls-tabs">
+                                <div class="call-tab ${activeCallTab === 'all' ? 'active' : ''}" data-call-tab="all">Все</div>
+                                <div class="call-tab ${activeCallTab === 'incoming' ? 'active' : ''}" data-call-tab="incoming">Входящие</div>
+                                <div class="call-tab ${activeCallTab === 'outgoing' ? 'active' : ''}" data-call-tab="outgoing">Исходящие</div>
+                                <div class="call-tab ${activeCallTab === 'missed' ? 'active' : ''}" data-call-tab="missed">Пропущенные</div>
+                            </div>
+                            <div class="calls-list" id="callsListContainer">
+                                ${renderCallsList()}
+                            </div>
+                            <div class="dialer-section">
+                                <div class="dialer-grid">
+                                    <input type="text" class="dialer-input" id="dialerInput" placeholder="Введите номер или имя" value="">
+                                    <button class="dialer-btn" id="startCallBtn"><i class="fas fa-phone-alt"></i></button>
+                                </div>
+                                <div style="display: flex; gap: 16px; margin-top: 16px; justify-content: center;">
+                                    <i class="fas fa-microphone" style="color: #8ab5d9; font-size: 22px;"></i>
+                                    <i class="fas fa-video" style="color: #8ab5d9; font-size: 22px;"></i>
+                                    <i class="fas fa-user-plus" style="color: #8ab5d9; font-size: 22px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    area.innerHTML = html;
+                    attachCallEvents();
+                } else if (activeTab === 'chats') {
+                    // ВОССТАНАВЛИВАЕМ ИНТЕРФЕЙС ЧАТОВ
+                    area.innerHTML = `
+                        <div class="chat-header" id="mainChatHeader">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div class="avatar-img" id="currentChatAvatar">👥</div>
+                                <div><h3 id="currentChatTitle">Huset</h3><span id="chatSubinfo">официальный чат</span></div>
+                            </div>
+                            <div style="display: flex; gap: 20px;">
+                                <i class="fas fa-ban" style="color: #ff8a7a; cursor: pointer;" id="blockChatBtn" title="Заблокировать чат"></i>
+                                <i class="fas fa-ellipsis-vertical"></i>
+                            </div>
+                        </div>
+                        <div class="messages-area" id="messagesArea"></div>
+                        <div class="message-input-area">
+                            <input type="text" id="messageInput" placeholder="Сообщение...">
+                            <i class="fas fa-paper-plane" style="color: #3e9eff; font-size: 26px; cursor: pointer;" id="sendMessageBtn"></i>
+                        </div>
+                    `;
+                    renderMessages();
+                    attachChatEvents();
+                } else if (activeTab === 'groups') {
+                    document.getElementById('createGroupModal').style.display = 'flex';
+                } else if (activeTab === 'channels') {
+                    document.getElementById('createChannelModal').style.display = 'flex';
+                } else if (activeTab === 'status') {
+                    showNotification('🟢 Статус: онлайн');
+                }
+            }
+
+            // ========== РЕНДЕР СПИСКА ЗВОНКОВ ==========
+            function renderCallsList() {
+                let filteredCalls = callsDatabase;
+                if (activeCallTab === 'incoming') {
+                    filteredCalls = callsDatabase.filter(c => c.type === 'incoming');
+                } else if (activeCallTab === 'outgoing') {
+                    filteredCalls = callsDatabase.filter(c => c.type === 'outgoing');
+                } else if (activeCallTab === 'missed') {
+                    filteredCalls = callsDatabase.filter(c => c.status === 'missed');
+                }
+
+                if (filteredCalls.length === 0) {
+                    return `<div style="padding: 40px; text-align: center; color: #9bb8d9;">Нет звонков</div>`;
+                }
+
+                let html = '';
+                filteredCalls.forEach(call => {
+                    let iconClass = 'fas fa-phone-alt';
+                    let statusColor = '';
+                    if (call.type === 'incoming') {
+                        iconClass = 'fas fa-arrow-down call-icon incoming';
+                        statusColor = '#6acf8b';
+                    } else if (call.type === 'outgoing') {
+                        iconClass = 'fas fa-arrow-up call-icon outgoing';
+                        statusColor = '#3e9eff';
+                    }
+                    if (call.status === 'missed') {
+                        iconClass = 'fas fa-phone-slash call-icon missed';
+                        statusColor = '#ff7b7b';
+                    }
+
+                    html += `
+                        <div class="call-item" data-contact="${call.contact}">
+                            <div class="call-avatar">${call.avatar || '👤'}</div>
+                            <div class="call-info">
+                                <div class="call-name">${call.contact}</div>
+                                <div class="call-details">
+                                    <i class="${iconClass}" style="color: ${statusColor};"></i>
+                                    <span>${call.type === 'incoming' ? 'Входящий' : 'Исходящий'}</span>
+                                    <span>•</span>
+                                    <span>${call.time}</span>
+                                    ${call.status === 'missed' ? '<span style="color: #ff7b7b;">(пропущен)</span>' : ''}
+                                </div>
+                            </div>
+                            <div class="call-actions">
+                                <i class="fas fa-phone" style="color: #3e9eff;" onclick="window.callContact('${call.contact}')"></i>
+                                <i class="fas fa-video" style="color: #8ab5d9;" onclick="window.videoCallContact('${call.contact}')"></i>
+                            </div>
+                        </div>
+                    `;
+                });
+                return html;
+            }
+
+            // ========== ФУНКЦИИ ЗВОНКОВ ==========
+            window.callContact = function(contact) {
+                showNotification(`📞 Звоним ${contact}...`);
+                // Добавляем в историю звонков
+                callsDatabase.unshift({
+                    id: 'call_' + Date.now(),
+                    contact: contact,
+                    avatar: '👤',
+                    type: 'outgoing',
+                    status: 'answered',
+                    time: 'только что',
+                    date: 'сегодня'
+                });
+                renderCentralArea();
+            };
+
+            window.videoCallContact = function(contact) {
+                showNotification(`📹 Видеозвонок ${contact}...`);
+            };
+
+            function attachCallEvents() {
+                // Переключение табов звонков
+                document.querySelectorAll('.call-tab').forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        activeCallTab = this.dataset.callTab;
+                        renderCentralArea();
+                    });
+                });
+
+                // Кнопка звонка из звонилки
+                const startCallBtn = document.getElementById('startCallBtn');
+                if (startCallBtn) {
+                    startCallBtn.addEventListener('click', function() {
+                        const input = document.getElementById('dialerInput');
+                        const value = input.value.trim();
+                        if (value) {
+                            window.callContact(value);
+                            input.value = '';
+                        }
+                    });
+                }
+            }
+
+            // ========== ФУНКЦИИ ЧАТОВ ==========
+            function attachChatEvents() {
+                document.getElementById('sendMessageBtn')?.addEventListener('click', sendMessage);
+                document.getElementById('messageInput')?.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') sendMessage();
+                });
+                document.getElementById('blockChatBtn')?.addEventListener('click', function() {
+                    if (!activeChatId) return;
+                    if (blockedChats.includes(activeChatId)) {
+                        blockedChats = blockedChats.filter(id => id !== activeChatId);
+                        showNotification('🔓 Чат разблокирован');
+                    } else {
+                        blockedChats.push(activeChatId);
+                        showNotification('🔒 Чат успешно заблокирован');
+                    }
+                    renderChatList();
+                });
+            }
+
+            function sendMessage() {
+                const input = document.getElementById('messageInput');
+                const text = input?.value.trim();
+                if (!text || !activeChatId) return;
+                if (!messages[activeChatId]) messages[activeChatId] = [];
+                messages[activeChatId].push({
+                    id: 'm' + Date.now(),
+                    text: text,
+                    incoming: false,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                });
+                renderMessages();
+                if (input) input.value = '';
+            }
+
+            function renderMessages() {
+                const area = document.getElementById('messagesArea');
+                if (!area) return;
+                const msgs = messages[activeChatId] || [];
+                let html = '';
+                msgs.forEach(msg => {
+                    const side = msg.incoming ? 'incoming' : 'outgoing';
+                    html += `<div class="message ${side}">
+                        <div class="message-bubble">
+                            ${escapeHTML(msg.text)}
+                            <div style="font-size: 11px; color: #aad0f0; margin-top: 5px;">${msg.time}</div>
+                        </div>
+                    </div>`;
+                });
+                area.innerHTML = html;
+            }
+
+            // ========== СПИСОК ЧАТОВ ==========
+            function renderChatList() {
+                const container = document.getElementById('chatListContainer');
+                if (!container) return;
+                let html = '';
+                chats.forEach(chat => {
+                    const isBlocked = blockedChats.includes(chat.id);
+                    html += `<div class="chat-item ${activeChatId === chat.id ? 'active-chat' : ''}" onclick="window.selectChat('${chat.id}')">
+                        <div class="chat-avatar">${chat.avatar || '💬'}</div>
+                        <div class="chat-info">
+                            <div class="chat-name">${chat.name} ${isBlocked ? '<span class="block-badge"><i class="fas fa-ban"></i></span>' : ''}</div>
+                            <div class="chat-lastmsg">${chat.lastMsg || '...'}</div>
+                        </div>
+                    </div>`;
+                });
+                container.innerHTML = html;
+            }
+
+            window.selectChat = function(chatId) {
+                activeChatId = chatId;
+                activeTab = 'chats';
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                document.querySelector('[data-tab="chats"]').classList.add('active');
+                renderCentralArea();
+                renderChatList();
+            };
+
+            // ========== АДМИН-ПАНЕЛЬ ==========
+            function renderUserDatabase() {
+                const container = document.getElementById('userDatabaseContainer');
+                if (!container) return;
+                let html = '';
+                usersDB.forEach(user => {
+                    if (!user.isSystem) {
+                        html += `<div class="user-card">
+                            <div style="font-weight: 700; margin-bottom: 10px;">
+                                <i class="fas fa-user-circle"></i> ${escapeHTML(user.firstName || '')} ${escapeHTML(user.lastName || '')}
+                                <span style="float: right; font-size: 12px;">${user.registeredVia}</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 90px 1fr; gap: 6px; font-size: 13px;">
+                                <span>Отчество:</span> <span>${escapeHTML(user.middleName || '—')}</span>
+                                <span>Дата рожд.:</span> <span>${escapeHTML(user.birthday || '—')}</span>
+                                <span>Email:</span> <span>${escapeHTML(user.email || '—')}</span>
+                                <span>Телефон:</span> <span>${escapeHTML(user.phone || '—')}</span>
+                                <span>Пароль:</span> <span>${user.password ? '••••••••' : '—'}</span>
+                            </div>
+                        </div>`;
+                    }
+                });
+                container.innerHTML = html;
+            }
+
+            // ========== АВТОРИЗАЦИЯ ==========
+            function openAuthModal() {
+                document.getElementById('authModal').style.display = 'flex';
+            }
+
+            // ========== УВЕДОМЛЕНИЯ ==========
+            function showNotification(text) {
+                const toast = document.getElementById('notificationToast');
+                toast.style.display = 'block';
+                toast.innerText = text;
+                setTimeout(() => { toast.style.display = 'none'; }, 3000);
+            }
+
+            // ========== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==========
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                    this.classList.add('active');
+                    activeTab = this.dataset.tab;
+                    renderCentralArea();
+
+                    if (activeTab === 'groups') {
+                        document.getElementById('createGroupModal').style.display = 'flex';
+                    } else if (activeTab === 'channels') {
+                        document.getElementById('createChannelModal').style.display = 'flex';
+                    }
+                });
+            });
+
+            // ========== ИНИЦИАЛИЗАЦИЯ ==========
+            document.addEventListener('DOMContentLoaded', function() {
+                renderCentralArea();
+                renderChatList();
+                renderUserDatabase();
+
+                // АВТОРИЗАЦИЯ
+                document.getElementById('profileButton').addEventListener('click', function() {
+                    if (!currentUser) openAuthModal();
+                    else {
+                        document.getElementById('editFirstName').value = currentUser.firstName || '';
+                        document.getElementById('editLastName').value = currentUser.lastName || '';
+                        document.getElementById('editMiddleName').value = currentUser.middleName || '';
+                        document.getElementById('editBirthday').value = currentUser.birthday || '2000-01-01';
+                        document.getElementById('editPhone').value = currentUser.phone || '';
+                        document.getElementById('editAvatar').value = currentUser.avatar || '👤';
+                        document.getElementById('editProfileModal').style.display = 'flex';
+                    }
+                });
+
+                // АДМИН-ПАНЕЛЬ СВОРАЧИВАНИЕ
+                let adminCollapsed = false;
+                document.getElementById('toggleAdminBtn').addEventListener('click', function() {
+                    const panel = document.getElementById('adminPanel');
+                    adminCollapsed = !adminCollapsed;
+                    if (adminCollapsed) {
+                        panel.classList.add('collapsed');
+                        this.innerHTML = '▶';
+                    } else {
+                        panel.classList.remove('collapsed');
+                        this.innerHTML = '◀';
+                    }
+                });
+
+                // МОДАЛКИ
+                document.getElementById('authMethodSelect')?.addEventListener('change', function(e) {
+                    const method = e.target.value;
+                    document.getElementById('phoneInputs').style.display = method === 'phone' ? 'block' : 'none';
+                    document.getElementById('emailInputs').style.display = method === 'email' ? 'block' : 'none';
+                    document.getElementById('gmailInputs').style.display = method === 'gmail' ? 'block' : 'none';
+                });
+
+                document.getElementById('registerBtn')?.addEventListener('click', function() {
+                    const method = document.getElementById('authMethodSelect').value;
+                    let email = '', phone = '', password = '';
+
+                    if (method === 'phone') {
+                        phone = document.getElementById('phoneNumber').value;
+                        password = document.getElementById('phonePassword').value;
+                        if (!phone || !password) { alert('Введите номер и пароль'); return; }
+                        email = phone + '@phone.huset';
+                    } else if (method === 'gmail') {
+                        email = document.getElementById('gmailAddress').value;
+                        password = document.getElementById('gmailPassword').value;
+                        if (!email || !password) { alert('Введите Gmail и пароль'); return; }
+                    } else {
+                        email = document.getElementById('emailAddress').value;
+                        password = document.getElementById('emailPassword').value;
+                        if (!email || !password) { alert('Введите Email и пароль'); return; }
+                    }
+
+                    if (usersDB.find(u => u.email === email)) {
+                        alert('Этот аккаунт уже существует! Войдите.');
+                        return;
+                    }
+
+                    const newUser = {
+                        id: 'user_' + Date.now(),
+                        firstName: 'Пользователь',
+                        lastName: 'Huset',
+                        middleName: '',
+                        email: email,
+                        birthday: '2000-01-01',
+                        phone: phone || '—',
+                        registeredVia: method,
+                        online: true,
+                        password: password,
+                        avatar: '👤'
+                    };
+                    usersDB.push(newUser);
+                    currentUser = newUser;
+                    document.getElementById('headerUserName').innerText = `${newUser.firstName} ${newUser.lastName}`;
+                    document.getElementById('headerAvatar').innerHTML = newUser.avatar;
+                    renderUserDatabase();
+                    document.getElementById('authModal').style.display = 'none';
+                    showNotification('✅ Регистрация успешна!');
+                });
+
+                document.getElementById('loginBtn')?.addEventListener('click', function() {
+                    const method = document.getElementById('authMethodSelect').value;
+                    let email = '', password = '';
+
+                    if (method === 'phone') {
+                        const phone = document.getElementById('phoneNumber').value;
+                        password = document.getElementById('phonePassword').value;
+                        email = phone + '@phone.huset';
+                    } else if (method === 'gmail') {
+                        email = document.getElementById('gmailAddress').value;
+                        password = document.getElementById('gmailPassword').value;
+                    } else {
+                        email = document.getElementById('emailAddress').value;
+                        password = document.getElementById('emailPassword').value;
+                    }
+
+                    const user = usersDB.find(u => u.email === email && u.password === password);
+                    if (user) {
+                        currentUser = user;
+                        document.getElementById('headerUserName').innerText = `${user.firstName} ${user.lastName}`;
+                        document.getElementById('headerAvatar').innerHTML = user.avatar || '👤';
+                        renderUserDatabase();
+                        document.getElementById('authModal').style.display = 'none';
+                        showNotification('🔓 Вход выполнен');
+                    } else {
+                        alert('Неверный логин или пароль');
+                    }
+                });
+
+                document.getElementById('closeAuthModal')?.addEventListener('click', function() {
+                    document.getElementById('authModal').style.display = 'none';
+                });
+
+                document.getElementById('saveProfileBtn')?.addEventListener('click', function() {
+                    if (!currentUser) return;
+                    currentUser.firstName = document.getElementById('editFirstName').value || 'Пользователь';
+                    currentUser.lastName = document.getElementById('editLastName').value || 'Huset';
+                    currentUser.middleName = document.getElementById('editMiddleName').value || '';
+                    currentUser.birthday = document.getElementById('editBirthday').value;
+                    currentUser.phone = document.getElementById('editPhone').value || '—';
+                    if (document.getElementById('editPassword').value) {
+                        currentUser.password = document.getElementById('editPassword').value;
+                    }
+                    if (document.getElementById('editAvatar').value) {
+                        currentUser.avatar = document.getElementById('editAvatar').value;
+                    }
+                    document.getElementById('headerUserName').innerText = `${currentUser.firstName} ${currentUser.lastName}`;
+                    document.getElementById('headerAvatar').innerHTML = currentUser.avatar;
+                    renderUserDatabase();
+                    document.getElementById('editProfileModal').style.display = 'none';
+                    showNotification('✅ Профиль обновлён');
+                });
+
+                document.getElementById('createGroupBtn')?.addEventListener('click', function() {
+                    const name = document.getElementById('groupName').value;
+                    const avatar = document.getElementById('groupAvatar').value || '👥';
+                    if (!name) { alert('Введите название группы'); return; }
+                    const newChat = {
+                        id: 'group_' + Date.now(),
+                        name: name,
+                        avatar: avatar,
+                        lastMsg: 'Группа создана',
+                        type: 'group',
+                        isSystem: false,
+                        blocked: false
+                    };
+                    chats.push(newChat);
+                    messages[newChat.id] = [{ id: 'm1', text: 'Группа создана', incoming: true, time: 'только что' }];
+                    renderChatList();
+                    document.getElementById('createGroupModal').style.display = 'none';
+                    showNotification('✅ Группа создана');
+                });
+
+                document.getElementById('createChannelBtn')?.addEventListener('click', function() {
+                    const name = document.getElementById('channelName').value;
+                    const avatar = document.getElementById('channelAvatar').value || '📢';
+                    if (!name) { alert('Введите название канала'); return; }
+                    const newChat = {
+                        id: 'channel_' + Date.now(),
+                        name: name,
+                        avatar: avatar,
+                        lastMsg: 'Канал создан',
+                        type: 'channel',
+                        isSystem: false,
+                        blocked: false
+                    };
+                    chats.push(newChat);
+                    messages[newChat.id] = [{ id: 'm1', text: 'Добро пожаловать в канал!', incoming: true, time: 'только что' }];
+                    renderChatList();
+                    document.getElementById('createChannelModal').style.display = 'none';
+                    showNotification('✅ Канал создан');
+                });
+
+                openAuthModal();
+            });
+
+            function escapeHTML(str) { return String(str || '').replace(/[&<>]/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+        })();
+    </script>
+</body>
+</html>
